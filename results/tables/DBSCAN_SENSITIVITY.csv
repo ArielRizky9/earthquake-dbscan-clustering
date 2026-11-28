@@ -1,0 +1,6 @@
+eps (km),clusters,noise (%),largest cluster (% of all points),passes rule
+50,416,19.25,6.6,True
+75,342,10.96,12.4,True
+100,255,7.13,15.5,True
+150,159,3.72,33.3,False
+300,34,1.31,66.4,False

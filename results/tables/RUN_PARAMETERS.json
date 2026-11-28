@@ -1,0 +1,115 @@
+{
+  "created_at_utc": "2026-11-28T19:17:54+00:00",
+  "data_source": {
+    "service": "USGS ComCat (FDSN Event Web Service)",
+    "START_utc_inclusive": "2016-06-13T00:00:00",
+    "END_utc_exclusive": "2025-10-08T00:00:00",
+    "MAG_MIN": 5.0,
+    "cache_file": "usgs_m5_2016-06-13_2025-10-08.csv",
+    "cache_last_written_utc": "2026-11-28T19:17:34+00:00",
+    "sha256_cache": "77d3366f5f20fab6e792045a0b979d4a11493310dc2136709dfd6b42ff815c1a",
+    "FORCE_REFRESH_at_run": false,
+    "completeness_check_vs_usgs": {
+      "unique_ids_in_range": 16475,
+      "official_usgs_count": 16475,
+      "match": true
+    }
+  },
+  "data": {
+    "raw_rows": 16475,
+    "final_rows": 16417,
+    "cleaning_audit": [
+      {
+        "step": "Duplicate IDs (incl. events at request boundaries)",
+        "removed": 0
+      },
+      {
+        "step": "Outside START-END time range",
+        "removed": 0
+      },
+      {
+        "step": "Not 'earthquake' (eruption, nuclear explosion, landslide)",
+        "removed": 58
+      },
+      {
+        "step": "NaN in core columns",
+        "removed": 0
+      },
+      {
+        "step": "Outside valid range",
+        "removed": 0
+      },
+      {
+        "step": "Magnitude < 5.0",
+        "removed": 0
+      }
+    ]
+  },
+  "dbscan": {
+    "features": "latitude, longitude only",
+    "metric": "haversine (radians)",
+    "algorithm": "ball_tree",
+    "min_samples": 5,
+    "eps_km_used": 100,
+    "eps_selection_method": "automatic: largest eps with largest cluster <= 25% and noise <= 20%",
+    "EPS_KM_manual": null,
+    "EPS_GRID_KM": [
+      50,
+      75,
+      100,
+      150,
+      300
+    ],
+    "MAX_LARGEST_PCT": 25,
+    "MAX_NOISE_PCT": 20,
+    "sensitivity_table": [
+      {
+        "eps (km)": 50,
+        "clusters": 416,
+        "noise (%)": 19.25,
+        "largest cluster (% of all points)": 6.63,
+        "passes rule": true
+      },
+      {
+        "eps (km)": 75,
+        "clusters": 342,
+        "noise (%)": 10.96,
+        "largest cluster (% of all points)": 12.44,
+        "passes rule": true
+      },
+      {
+        "eps (km)": 100,
+        "clusters": 255,
+        "noise (%)": 7.13,
+        "largest cluster (% of all points)": 15.53,
+        "passes rule": true
+      },
+      {
+        "eps (km)": 150,
+        "clusters": 159,
+        "noise (%)": 3.72,
+        "largest cluster (% of all points)": 33.33,
+        "passes rule": false
+      },
+      {
+        "eps (km)": 300,
+        "clusters": 34,
+        "noise (%)": 1.31,
+        "largest cluster (% of all points)": 66.39,
+        "passes rule": false
+      }
+    ]
+  },
+  "results": {
+    "n_clusters": 255,
+    "noise": 1170,
+    "noise_pct": 7.13,
+    "largest_cluster_pct": 15.53
+  },
+  "environment": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1"
+  }
+}
