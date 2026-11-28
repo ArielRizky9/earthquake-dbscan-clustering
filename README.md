@@ -2,7 +2,7 @@
 
 Spatial clustering of 16,417 global M5+ earthquakes (2016–2025) using DBSCAN with haversine distance, to identify seismic zones without specifying their number in advance.
 
-Read the full write-up on Medium: [ARTICLE LINK]
+Read the full write-up on Medium: https://medium.com/@muhammadarielrizkyy/mapping-the-worlds-seismic-zones-with-dbscan-68e4ac003105?sharedUserId=muhammadarielrizkyy
 
 ![Clustering map](results/figures/CLUSTERING_MAP.png)
 
